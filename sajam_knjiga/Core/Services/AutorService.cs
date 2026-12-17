@@ -90,28 +90,30 @@ namespace Core.Services
         //Sortiranje autora po izabranoj koloni
         public void Sortiraj(List<Autor> lista, string kolona, bool rastuce)
         {
-            Comparison<Autor>? poredjenje = kolona switch
+            if (kolona == "Ime")
             {
-                "Ime" => (a, b) => Uporedi(a.Ime, b.Ime),
-                "Prezime" => (a, b) => Uporedi(a.Prezime, b.Prezime),
-                "Email" => (a, b) => Uporedi(a.Email, b.Email),
-                _ => null
-            };
-
-            if (poredjenje == null)
-                return;
-
-            lista.Sort((a, b) =>
+                lista.Sort((a, b) => Uporedi(a.Ime, b.Ime));
+            }
+            else if (kolona == "Prezime")
             {
-                int rezultat = poredjenje(a, b);
-                return rastuce ? rezultat : -rezultat;
-            });
+                lista.Sort((a, b) => Uporedi(a.Prezime, b.Prezime));
+            }
+            else if (kolona == "Email")
+            {
+                lista.Sort((a, b) => Uporedi(a.Email, b.Email));
+            }
+
+            //Za opadajuci redosled samo obrnemo listu
+            if (!rastuce)
+            {
+                lista.Reverse();
+            }
         }
 
-        //Poredjenje tekstualnih vrednosti bez obzira na velika i mala slova
-        private int Uporedi(string? prvi, string? drugi)
+        //Poredjenje tekstova bez obzira na velika i mala slova
+        private int Uporedi(string prvi, string drugi)
         {
-            return StringComparer.CurrentCultureIgnoreCase.Compare(prvi, drugi);
+            return string.Compare(prvi, drugi, StringComparison.CurrentCultureIgnoreCase);
         }
 
     }

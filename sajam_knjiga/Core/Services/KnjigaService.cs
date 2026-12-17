@@ -50,34 +50,40 @@ namespace Core.Services
         }
 
 
-        // Sortiranje knjiga po izabranoj koloni
+        //Sortiranje knjiga po izabranoj koloni
         public void Sortiraj(List<Knjiga> lista, string kolona, bool rastuce)
         {
-            Comparison<Knjiga>? poredjenje = kolona switch
+            if (kolona == "Isbn")
             {
-                "Isbn" => (a, b) => Uporedi(a.Isbn, b.Isbn),
-                "Naziv" => (a, b) => Uporedi(a.Naziv, b.Naziv),
-                "Cena" => (a, b) => a.Cena.CompareTo(b.Cena),
-                "GodinaIzdanja" => (a, b) =>
-                    a.GodinaIzdanja.CompareTo(b.GodinaIzdanja),
-                "Zanr" => (a, b) => Uporedi(a.Zanr, b.Zanr),
-                _ => null
-            };
-
-            if (poredjenje == null)
-                return;
-
-            lista.Sort((a, b) =>
+                lista.Sort((a, b) => Uporedi(a.Isbn, b.Isbn));
+            }
+            else if (kolona == "Naziv")
             {
-                int rezultat = poredjenje(a, b);
-                return rastuce ? rezultat : -rezultat;
-            });
+                lista.Sort((a, b) => Uporedi(a.Naziv, b.Naziv));
+            }
+            else if (kolona == "Cena")
+            {
+                lista.Sort((a, b) => a.Cena.CompareTo(b.Cena));
+            }
+            else if (kolona == "GodinaIzdanja")
+            {
+                lista.Sort((a, b) => a.GodinaIzdanja.CompareTo(b.GodinaIzdanja));
+            }
+            else if (kolona == "Zanr")
+            {
+                lista.Sort((a, b) => Uporedi(a.Zanr, b.Zanr));
+            }
+
+            if (!rastuce)
+            {
+                lista.Reverse();
+            }
         }
 
-        // Poredjenje tekstualnih vrednosti bez obzira na velika i mala slova
-        private int Uporedi(string? prvi, string? drugi)
+        //Poredjenje tekstova bez obzira na velika i mala slova
+        private int Uporedi(string prvi, string drugi)
         {
-            return StringComparer.CurrentCultureIgnoreCase.Compare(prvi, drugi);
+            return string.Compare(prvi, drugi, StringComparison.CurrentCultureIgnoreCase);
         }
 
     }
