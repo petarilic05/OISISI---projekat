@@ -6,6 +6,7 @@ using Core.Models;
 using Core.Services;
 using WpfClient.Views;
 using System.ComponentModel;
+using System.Windows.Input;
 
 namespace WpfClient
 {
@@ -20,6 +21,10 @@ namespace WpfClient
         private string autoriUpit = "";
         private string knjigeUpit = "";
 
+        //Paginacija: najvise 16 entiteta po strani, brojanje strana pocinje od 0
+        private const int VelicinaStrane = 16;
+        private int autoriStrana = 0;
+        private int knjigeStrana = 0;
 
         //Pamcenje poslednjeg sortiranja autora
         private string? aktivnaKolonaAutora = null;
@@ -91,11 +96,13 @@ namespace WpfClient
             if (Tabovi.SelectedIndex == 1)
             {
                 autoriUpit = PretragaTextBox.Text;
+                autoriStrana = 0;
                 OsveziAutore();
             }
             else if (Tabovi.SelectedIndex == 2)
             {
                 knjigeUpit = PretragaTextBox.Text;
+                knjigeStrana = 0;
                 OsveziKnjige();
             }
             else
@@ -124,6 +131,47 @@ namespace WpfClient
             else
             {
                 PretragaTextBox.Text = "";
+            }
+        }
+
+        //Akceleratori (precice sa tastature): sve idu uz taster Ctrl
+        private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            if (Keyboard.Modifiers != ModifierKeys.Control)
+            {
+                return;
+            }
+
+            if (e.Key == Key.N)
+            {
+                DodajDugme_Click(sender, e);
+                e.Handled = true;
+            }
+            else if (e.Key == Key.E)
+            {
+                IzmeniDugme_Click(sender, e);
+                e.Handled = true;
+            }
+            else if (e.Key == Key.D)
+            {
+                ObrisiDugme_Click(sender, e);
+                e.Handled = true;
+            }
+            else if (e.Key == Key.F)
+            {
+                //Ctrl+F prebacuje kursor u polje za pretragu
+                PretragaTextBox.Focus();
+                PretragaTextBox.SelectAll();
+                e.Handled = true;
+            }
+        }
+
+        //Taster Enter u polju za pretragu pokrece pretragu
+        private void PretragaTextBox_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter)
+            {
+                PretragaDugme_Click(sender, e);
             }
         }
 
@@ -224,9 +272,35 @@ namespace WpfClient
                 autorService.Sortiraj(prikaz, aktivnaKolonaAutora, rastuce);
             }
 
-            //Osvezavamo prikaz
+            //Paginacija: broj strana (zaokruzeno navise, najmanje 1)
+            int ukupnoStrana = (prikaz.Count + VelicinaStrane - 1) / VelicinaStrane;
+            if (ukupnoStrana == 0)
+            {
+                ukupnoStrana = 1;
+            }
+
+            //Ako trenutna strana vise ne postoji (npr. posle brisanja), vracamo se na poslednju
+            if (autoriStrana > ukupnoStrana - 1)
+            {
+                autoriStrana = ukupnoStrana - 1;
+            }
+
+            //Izdvajamo samo autore sa trenutne strane
+            int pocetak = autoriStrana * VelicinaStrane;
+            int broj = prikaz.Count - pocetak;
+            if (broj > VelicinaStrane)
+            {
+                broj = VelicinaStrane;
+            }
+            List<Autor> stranica = prikaz.GetRange(pocetak, broj);
+
             AutoriGrid.ItemsSource = null;
-            AutoriGrid.ItemsSource = prikaz;
+            AutoriGrid.ItemsSource = stranica;
+
+            //Prikaz broja strane i ukljucivanje/iskljucivanje dugmadi
+            AutoriStranaTekst.Text = "Strana " + (autoriStrana + 1) + " / " + ukupnoStrana;
+            AutoriPrethodnaDugme.IsEnabled = autoriStrana > 0;
+            AutoriSledecaDugme.IsEnabled = autoriStrana < ukupnoStrana - 1;
 
             // Vracamo indikator sortiranja na odgovarajucu kolonu.
             foreach (DataGridColumn kolona in AutoriGrid.Columns)
@@ -256,8 +330,33 @@ namespace WpfClient
             }
 
             //Osvezavamo prikaz
+            //Paginacija: broj strana (zaokruzeno navise, najmanje 1)
+            int ukupnoStrana = (prikaz.Count + VelicinaStrane - 1) / VelicinaStrane;
+            if (ukupnoStrana == 0)
+            {
+                ukupnoStrana = 1;
+            }
+
+            if (knjigeStrana > ukupnoStrana - 1)
+            {
+                knjigeStrana = ukupnoStrana - 1;
+            }
+
+            //Izdvajamo samo knjige sa trenutne strane
+            int pocetak = knjigeStrana * VelicinaStrane;
+            int broj = prikaz.Count - pocetak;
+            if (broj > VelicinaStrane)
+            {
+                broj = VelicinaStrane;
+            }
+            List<Knjiga> stranica = prikaz.GetRange(pocetak, broj);
+
             KnjigeGrid.ItemsSource = null;
-            KnjigeGrid.ItemsSource = prikaz;
+            KnjigeGrid.ItemsSource = stranica;
+
+            KnjigeStranaTekst.Text = "Strana " + (knjigeStrana + 1) + " / " + ukupnoStrana;
+            KnjigePrethodnaDugme.IsEnabled = knjigeStrana > 0;
+            KnjigeSledecaDugme.IsEnabled = knjigeStrana < ukupnoStrana - 1;
 
             //Vracamo indikator sortiranja na odgovarajucu kolonu
             foreach (DataGridColumn kolona in KnjigeGrid.Columns)
@@ -295,6 +394,8 @@ namespace WpfClient
             //Sprecavamo automatsko sortiranje WPF DataGrid-a
             e.Handled = true;
 
+            autoriStrana = 0;
+
             //Osvezavanje automatski primenjuje sacuvano sortiranje
             OsveziAutore();
         }
@@ -324,7 +425,34 @@ namespace WpfClient
             //Sprecavamo automatsko sortiranje WPF DataGrid-a
             e.Handled = true;
 
+            knjigeStrana = 0;
+
             //Osvezavanje automatski primenjuje sacuvano sortiranje
+            OsveziKnjige();
+        }
+
+        //Dugmad za prelazak izmedju strana
+        private void AutoriPrethodna_Click(object sender, RoutedEventArgs e)
+        {
+            autoriStrana--;
+            OsveziAutore();
+        }
+
+        private void AutoriSledeca_Click(object sender, RoutedEventArgs e)
+        {
+            autoriStrana++;
+            OsveziAutore();
+        }
+
+        private void KnjigePrethodna_Click(object sender, RoutedEventArgs e)
+        {
+            knjigeStrana--;
+            OsveziKnjige();
+        }
+
+        private void KnjigeSledeca_Click(object sender, RoutedEventArgs e)
+        {
+            knjigeStrana++;
             OsveziKnjige();
         }
 
