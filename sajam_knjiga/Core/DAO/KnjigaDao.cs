@@ -4,13 +4,12 @@ using Core.Utils;
 
 namespace Core.DAO
 {
-    // Čuva listu knjiga, učitava je iz fajla i snima u fajl
     public class KnjigaDao
     {
         private const string ImeFajla = "knjige.csv";
         private List<Knjiga> _knjige = new List<Knjiga>();
 
-        // Pri pravljenju DAO-a učitavamo knjige iz fajla
+        //Pri pravljenju DAO-a ucitavamo knjige iz fajla
         public KnjigaDao()
         {
             List<string[]> redovi = Serializer.Ucitaj(ImeFajla);
@@ -27,8 +26,8 @@ namespace Core.DAO
             return _knjige;
         }
 
-        // Traži knjigu po ISBN-u. Ako je nema, vraća null.
-        public Knjiga GetByIsbn(string isbn)
+        //Trazimo knjigu po ISBN-u
+        public Knjiga? GetByIsbn(string isbn)
         {
             foreach (Knjiga knjiga in _knjige)
             {
@@ -46,7 +45,7 @@ namespace Core.DAO
             Save();
         }
 
-        // Zamenjuje postojeću knjigu (isti ISBN) izmenjenom
+        //Zamenjujemo postojecu knjigu izmenjenom
         public void Update(Knjiga knjiga)
         {
             for (int i = 0; i < _knjige.Count; i++)
@@ -62,7 +61,7 @@ namespace Core.DAO
 
         public void Delete(string isbn)
         {
-            Knjiga zaBrisanje = GetByIsbn(isbn);
+            Knjiga? zaBrisanje = GetByIsbn(isbn);
             if (zaBrisanje != null)
             {
                 _knjige.Remove(zaBrisanje);
@@ -70,7 +69,7 @@ namespace Core.DAO
             }
         }
 
-        // Pretvara sve knjige u redove teksta i upisuje ih u fajl
+        //Pretvaramo sve knjige u redove teksta i upisujemo ih u fajl
         public void Save()
         {
             List<string[]> redovi = new List<string[]>();

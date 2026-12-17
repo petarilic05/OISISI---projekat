@@ -4,25 +4,25 @@ using System.IO;
 
 namespace Core.Utils
 {
-    // Pomoćna klasa: čita i piše redove teksta u fajlove.
-    // Jedan red u fajlu = jedan objekat. Kolone su razdvojene znakom '|'.
+    //Pomocna klasa: cita i pise redove teksta u fajlove.
+    //Jedan red u fajlu = jedan objekat. Kolone su razdvojene znakom '|'.
     public static class Serializer
     {
-        // Pravi punu putanju do fajla u folderu "Data".
-        // Koristi Path.DirectorySeparatorChar, kako traži specifikacija.
+        //Pravimo punu putanju do fajla u folderu "Data".
+        //Koristimo Path.DirectorySeparatorChar, kako traži specifikacija.
         private static string NapraviPutanju(string imeFajla)
         {
             string folder = AppContext.BaseDirectory + "Data";
             return folder + Path.DirectorySeparatorChar + imeFajla;
         }
 
-        // Čita fajl i vraća listu redova. Svaki red je niz kolona.
+        //Citamo fajl i vracamo listu redova. Svaki red je niz kolona.
         public static List<string[]> Ucitaj(string imeFajla)
         {
             List<string[]> redovi = new List<string[]>();
             string putanja = NapraviPutanju(imeFajla);
 
-            // Ako fajl ne postoji (prvo pokretanje), vraćamo praznu listu
+            //Ako fajl ne postoji vracamo praznu listu
             if (!File.Exists(putanja))
             {
                 return redovi;
@@ -40,18 +40,18 @@ namespace Core.Utils
             return redovi;
         }
 
-        // Upisuje listu redova u fajl. Stari sadržaj se briše.
+        //Upisujemo listu redova u fajl, stari sadrzaj se brise.
         public static void Snimi(string imeFajla, List<string[]> redovi)
         {
             string putanja = NapraviPutanju(imeFajla);
 
-            // Ako folder "Data" ne postoji, napravi ga
+            //Ako folder "Data" ne postoji, napravi ga
             Directory.CreateDirectory(AppContext.BaseDirectory + "Data");
 
             List<string> linije = new List<string>();
             foreach (string[] kolone in redovi)
             {
-                // Znak '|' u tekstu bi pokvario fajl, pa ga menjamo razmakom
+                //Znak '|' u tekstu bi pokvario fajl, pa ga menjamo razmakom
                 for (int i = 0; i < kolone.Length; i++)
                 {
                     kolone[i] = kolone[i].Replace("|", " ");
@@ -61,13 +61,13 @@ namespace Core.Utils
             File.WriteAllLines(putanja, linije);
         }
 
-        // Spaja listu tekstova u jedan tekst: ["a","b"] -> "a;b"
+        //Spajamo listu tekstova u jedan tekst: ["a","b"] -> "a;b"
         public static string ListaUTekst(List<string> lista)
         {
             return string.Join(";", lista);
         }
 
-        // Razdvaja tekst u listu: "a;b" -> ["a","b"]. Prazan tekst daje praznu listu.
+        //Razdvajamo tekst u listu: "a;b" -> ["a","b"]. Prazan tekst daje praznu listu.
         public static List<string> TekstULIstu(string tekst)
         {
             List<string> lista = new List<string>();

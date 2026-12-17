@@ -4,13 +4,12 @@ using Core.Utils;
 
 namespace Core.DAO
 {
-    // Čuva listu autora, učitava je iz fajla i snima u fajl
     public class AutorDao
     {
         private const string ImeFajla = "autori.csv";
         private List<Autor> _autori = new List<Autor>();
 
-        // Pri pravljenju DAO-a učitavamo autore iz fajla
+        //Pri pravljenju DAO-a ucitavamo autore iz fajla
         public AutorDao()
         {
             List<string[]> redovi = Serializer.Ucitaj(ImeFajla);
@@ -27,8 +26,8 @@ namespace Core.DAO
             return _autori;
         }
 
-        // Traži autora po Id-ju. Ako ga nema, vraća null.
-        public Autor GetById(int id)
+        //Trazimo autora po Id-ju.
+        public Autor? GetById(int id)
         {
             foreach (Autor autor in _autori)
             {
@@ -42,7 +41,7 @@ namespace Core.DAO
 
         public void Add(Autor autor)
         {
-            // Novi Id = najveći postojeći Id + 1
+            //Novi Id = najveci postojeci Id + 1
             int najveciId = 0;
             foreach (Autor a in _autori)
             {
@@ -57,7 +56,7 @@ namespace Core.DAO
             Save();
         }
 
-        // Zamenjuje postojećeg autora (isti Id) izmenjenim
+        //Zamenjujemo postojeceg autora izmenjenim
         public void Update(Autor autor)
         {
             for (int i = 0; i < _autori.Count; i++)
@@ -73,7 +72,7 @@ namespace Core.DAO
 
         public void Delete(int id)
         {
-            Autor zaBrisanje = GetById(id);
+            Autor? zaBrisanje = GetById(id);
             if (zaBrisanje != null)
             {
                 _autori.Remove(zaBrisanje);
@@ -81,7 +80,7 @@ namespace Core.DAO
             }
         }
 
-        // Pretvara sve autore u redove teksta i upisuje ih u fajl
+        //Pretvaramo sve autore u redove teksta i upisujemo ih u fajl
         public void Save()
         {
             List<string[]> redovi = new List<string[]>();

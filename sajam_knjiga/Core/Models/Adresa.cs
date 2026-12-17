@@ -20,6 +20,7 @@ namespace Core.Models
             Drzava = drzava;
         }
 
+        //Pretvaranje adrese u niz tekstualnih podataka
         public string[] ToCSV()
         {
             string[] vrednosti = new string[4];
@@ -30,6 +31,7 @@ namespace Core.Models
             return vrednosti;
         }
 
+        //Suprotno od ToCSV()
         public void FromCSV(string[] values)
         {
             Ulica = values[0];
