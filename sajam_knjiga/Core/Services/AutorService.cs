@@ -1,5 +1,6 @@
 ﻿using Core.DAO;
 using Core.Models;
+using System;
 
 namespace Core.Services
 {
@@ -28,7 +29,7 @@ namespace Core.Services
             return true;
         }
 
-        //Brise autora i uklanja ga sa svih knjiga na kojima je naveden
+        //Brisanje autora i uklanjanje sa svih knjiga na kojima je naveden
         public void ObrisiAutora(int autorId)
         {
             foreach (Knjiga knjiga in _knjigaDao.GetAll())
@@ -42,5 +43,76 @@ namespace Core.Services
 
             _autorDao.Delete(autorId);
         }
+
+        // Pretraga autora (nije osetljiva na velicinu slova)
+        public List<Autor> Pretrazi(string upit)
+        {
+            upit = upit.Trim();
+
+            //Prazan upit: vracamo sve autore (kopiju liste, da original ostane isti)
+            if (upit == "")
+            {
+                return new List<Autor>(_autorDao.GetAll());
+            }
+
+            string[] reci = upit.Split(',');
+            for (int i = 0; i < reci.Length; i++)
+            {
+                reci[i] = reci[i].Trim().ToLower();
+            }
+
+            List<Autor> rezultat = new List<Autor>();
+
+            //Dozvoljene su jedna ili dve reci, a prva je obavezna
+            if (reci.Length > 2 || reci[0] == "")
+            {
+                return rezultat;
+            }
+
+            foreach (Autor autor in _autorDao.GetAll())
+            {
+                bool poklapa = autor.Prezime.ToLower().Contains(reci[0]);
+
+                if (reci.Length == 2 && !autor.Ime.ToLower().Contains(reci[1]))
+                {
+                    poklapa = false;
+                }
+
+                if (poklapa)
+                {
+                    rezultat.Add(autor);
+                }
+            }
+            return rezultat;
+        }
+
+
+        //Sortiranje autora po izabranoj koloni
+        public void Sortiraj(List<Autor> lista, string kolona, bool rastuce)
+        {
+            Comparison<Autor>? poredjenje = kolona switch
+            {
+                "Ime" => (a, b) => Uporedi(a.Ime, b.Ime),
+                "Prezime" => (a, b) => Uporedi(a.Prezime, b.Prezime),
+                "Email" => (a, b) => Uporedi(a.Email, b.Email),
+                _ => null
+            };
+
+            if (poredjenje == null)
+                return;
+
+            lista.Sort((a, b) =>
+            {
+                int rezultat = poredjenje(a, b);
+                return rastuce ? rezultat : -rezultat;
+            });
+        }
+
+        //Poredjenje tekstualnih vrednosti bez obzira na velika i mala slova
+        private int Uporedi(string? prvi, string? drugi)
+        {
+            return StringComparer.CurrentCultureIgnoreCase.Compare(prvi, drugi);
+        }
+
     }
 }

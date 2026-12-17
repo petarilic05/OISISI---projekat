@@ -18,12 +18,12 @@
                 <Button x:Name="ObrisiDugme" Content="🗑" ToolTip="Obriši" Width="30" Click="ObrisiDugme_Click"/>
                 <Separator/>
                 <TextBox x:Name="PretragaTextBox" Width="200"/>
-                <Button x:Name="PretragaDugme" Content="🔍" ToolTip="Pretraži" Width="30"/>
+                <Button x:Name="PretragaDugme" Content="🔍" ToolTip="Pretraži" Width="30" Click="PretragaDugme_Click"/>
             </ToolBar>
         </ToolBarTray>
 
         <!-- Centralni panel sa tabovima -->
-        <TabControl x:Name="Tabovi" Margin="10">
+        <TabControl x:Name="Tabovi" Margin="10" SelectionChanged="Tabovi_SelectionChanged">
 
             <TabItem Header="Posetioci">
                 <!-- Dusanov deo: tabela posetilaca -->
@@ -33,13 +33,14 @@
             <TabItem Header="Autori">
                 <DataGrid x:Name="AutoriGrid" AutoGenerateColumns="False"
                           IsReadOnly="True" CanUserAddRows="False"
-                          SelectionMode="Single" Margin="5">
+                          SelectionMode="Single" Margin="5"
+                          Sorting="AutoriGrid_Sorting">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="Ime" Binding="{Binding Ime}" Width="*"/>
-                        <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" Width="*"/>
-                        <DataGridTextColumn Header="Broj lične karte" Binding="{Binding BrojLicneKarte}" Width="*"/>
-                        <DataGridTextColumn Header="Datum rođenja" Binding="{Binding DatumRodjenja, StringFormat=dd.MM.yyyy.}" Width="*"/>
-                        <DataGridTextColumn Header="E-mejl" Binding="{Binding Email}" Width="2*"/>
+                        <DataGridTextColumn Header="Ime" Binding="{Binding Ime}" SortMemberPath="Ime" Width="*"/>
+                        <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" SortMemberPath="Prezime" Width="*"/>
+                        <DataGridTextColumn Header="Broj lične karte" Binding="{Binding BrojLicneKarte}" CanUserSort="False" Width="*"/>
+                        <DataGridTextColumn Header="Datum rođenja" Binding="{Binding DatumRodjenja, StringFormat=dd.MM.yyyy.}" CanUserSort="False" Width="*"/>
+                        <DataGridTextColumn Header="E-mejl" Binding="{Binding Email}" SortMemberPath="Email" Width="2*"/>
                     </DataGrid.Columns>
                 </DataGrid>
             </TabItem>
@@ -47,13 +48,14 @@
             <TabItem Header="Knjige">
                 <DataGrid x:Name="KnjigeGrid" AutoGenerateColumns="False"
                           IsReadOnly="True" CanUserAddRows="False"
-                          SelectionMode="Single" Margin="5">
+                          SelectionMode="Single" Margin="5"
+                          Sorting="KnjigeGrid_Sorting">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="ISBN" Binding="{Binding Isbn}" Width="*"/>
-                        <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" Width="2*"/>
-                        <DataGridTextColumn Header="Cena" Binding="{Binding Cena}" Width="*"/>
-                        <DataGridTextColumn Header="Godina izdanja" Binding="{Binding GodinaIzdanja}" Width="*"/>
-                        <DataGridTextColumn Header="Žanr" Binding="{Binding Zanr}" Width="*"/>
+                        <DataGridTextColumn Header="ISBN" Binding="{Binding Isbn}" SortMemberPath="Isbn" Width="*"/>
+                        <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" SortMemberPath="Naziv" Width="2*"/>
+                        <DataGridTextColumn Header="Cena" Binding="{Binding Cena}" SortMemberPath="Cena" Width="*"/>
+                        <DataGridTextColumn Header="Godina izdanja" Binding="{Binding GodinaIzdanja}" SortMemberPath="GodinaIzdanja" Width="*"/>
+                        <DataGridTextColumn Header="Žanr" Binding="{Binding Zanr}" SortMemberPath="Zanr" Width="*"/>
                     </DataGrid.Columns>
                 </DataGrid>
             </TabItem>
