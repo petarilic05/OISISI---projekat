@@ -1,5 +1,6 @@
 ﻿using System.Windows;
 using Core.DAO;
+using Core.Models;
 using WpfClient.Views;
 
 namespace WpfClient
@@ -20,9 +21,9 @@ namespace WpfClient
             KnjigeGrid.ItemsSource = knjigaDao.GetAll();
         }
 
+        //Tab 0 = Posetioci, 1 = Autori, 2 = Knjige
         private void DodajDugme_Click(object sender, RoutedEventArgs e)
         {
-            // Tab 0 = Posetioci, 1 = Autori, 2 = Knjige
             if (Tabovi.SelectedIndex == 1)
             {
                 DodajAutora();
@@ -33,20 +34,55 @@ namespace WpfClient
             }
         }
 
+        private void IzmeniDugme_Click(object sender, RoutedEventArgs e)
+        {
+            if (Tabovi.SelectedIndex == 1)
+            {
+                IzmeniAutora();
+            }
+            else
+            {
+                MessageBox.Show("Izmena za ovaj tab još nije implementirana.");
+            }
+        }
+
         private void DodajAutora()
         {
             AutorDialog dijalog = new AutorDialog();
-            dijalog.Owner = this;   // dijalog je centriran u odnosu na glavni prozor
+            dijalog.Owner = this;   //dijalog je centriran u odnosu na glavni prozor
 
-            bool? rezultat = dijalog.ShowDialog();   // modalni dijalog
-            if (rezultat == true)
+            if (dijalog.ShowDialog() == true)
             {
                 autorDao.Add(dijalog.NoviAutor);
-
-                // Osvežavanje tabele: ponovo postavimo izvor podataka
-                AutoriGrid.ItemsSource = null;
-                AutoriGrid.ItemsSource = autorDao.GetAll();
+                OsveziAutore();
             }
+        }
+
+        private void IzmeniAutora()
+        {
+            //Autor koji je oznacen u tabeli
+            Autor? izabran = AutoriGrid.SelectedItem as Autor;
+            if (izabran == null)
+            {
+                MessageBox.Show("Izaberite autora u tabeli.", "Izmena autora");
+                return;
+            }
+
+            AutorDialog dijalog = new AutorDialog(izabran);
+            dijalog.Owner = this;
+
+            if (dijalog.ShowDialog() == true)
+            {
+                autorDao.Update(dijalog.NoviAutor);
+                OsveziAutore();
+            }
+        }
+
+        //Osvezavanje tabele autora: ponovo postavimo izvor podataka
+        private void OsveziAutore()
+        {
+            AutoriGrid.ItemsSource = null;
+            AutoriGrid.ItemsSource = autorDao.GetAll();
         }
     }
 }
