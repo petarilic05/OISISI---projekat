@@ -12,15 +12,17 @@ Projektni zadatak iz predmeta Osnovi informacionih sistema i softverskog inženj
 - 
 
 ### Petar Ilić
-- Modeli: Adresa, Autor, Knjiga
+- Modeli: Adresa, Autor, Knjiga (#adresa #autor #knjiga)
 - DAO: AutorDao, KnjigaDao
 - Zajedničko: ISerijalizacija, Serializer
-- Autori: prikaz, dodavanje, izmena, brisanje (u izradi)
-- Knjige: prikaz, brisanje (u izradi)
+- Servisi: AutorService, KnjigaService
+- Glavni prozor i Toolbar (#glavni_prozor #toolbar)
+- Autori: #prikaz_autora #dodavanje_autora #izmena_autora #brisanje_autora
+- Knjige: #prikaz_knjiga #brisanje_knjige
 
 ## Struktura
 - `Core`: modeli, DAO klase, interfejsi i Serializer
-- `WpfClient`: korisnički interfejs
+- `WpfClient`: glavni prozor i dijalozi (Views)
 - `Data`: CSV datoteke sa podacima
 
 ## Pokretanje
