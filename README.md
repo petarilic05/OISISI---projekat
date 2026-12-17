@@ -19,9 +19,13 @@ Projektni zadatak iz predmeta Osnovi informacionih sistema i softverskog inženj
 - Glavni prozor i Toolbar (#glavni_prozor #toolbar)
 - Autori: #prikaz_autora #dodavanje_autora #izmena_autora #brisanje_autora
 - Knjige: #prikaz_knjiga #brisanje_knjige
+- Pretraga: #pretraga_autora #pretraga_knjiga
+- Sortiranje: #sortiranje_autora #sortiranje_knjiga
+- Akceleratori (Ctrl+N dodavanje, Ctrl+E izmena, Ctrl+D brisanje, Ctrl+F pretraga)
+- Paginacija tabela autora i knjiga (16 unosa po strani)
 
 ## Struktura
-- `Core`: modeli, DAO klase, interfejsi i Serializer
+- `Core`: modeli, DAO klase, servisi, interfejsi i Serializer
 - `WpfClient`: glavni prozor i dijalozi (Views)
 - `Data`: CSV datoteke sa podacima
 
