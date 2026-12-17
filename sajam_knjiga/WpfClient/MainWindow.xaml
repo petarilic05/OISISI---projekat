@@ -14,7 +14,7 @@
         <ToolBarTray DockPanel.Dock="Top">
             <ToolBar>
                 <Button x:Name="DodajDugme" Content="➕" ToolTip="Dodaj" Width="30" Click="DodajDugme_Click"/>
-                <Button x:Name="IzmeniDugme" Content="✏" ToolTip="Izmeni" Width="30"/>
+                <Button x:Name="IzmeniDugme" Content="✏" ToolTip="Izmeni" Width="30" Click="IzmeniDugme_Click"/>
                 <Button x:Name="ObrisiDugme" Content="🗑" ToolTip="Obriši" Width="30"/>
                 <Separator/>
                 <TextBox x:Name="PretragaTextBox" Width="200"/>
