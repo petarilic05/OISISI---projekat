@@ -2,7 +2,8 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Sajam knjiga"
-        WindowStartupLocation="CenterScreen">
+        WindowStartupLocation="CenterScreen"
+        PreviewKeyDown="Window_PreviewKeyDown">
 
     <DockPanel>
 
@@ -13,12 +14,12 @@
         <!-- Toolbar: 3 dugmeta + polje za pretragu + dugme za pretragu -->
         <ToolBarTray DockPanel.Dock="Top">
             <ToolBar>
-                <Button x:Name="DodajDugme" Content="➕" ToolTip="Dodaj" Width="30" Click="DodajDugme_Click"/>
-                <Button x:Name="IzmeniDugme" Content="✏" ToolTip="Izmeni" Width="30" Click="IzmeniDugme_Click"/>
-                <Button x:Name="ObrisiDugme" Content="🗑" ToolTip="Obriši" Width="30" Click="ObrisiDugme_Click"/>
+                <Button x:Name="DodajDugme" Content="➕" ToolTip="Dodaj (Ctrl+N)" Width="30" Click="DodajDugme_Click"/>
+                <Button x:Name="IzmeniDugme" Content="✏" ToolTip="Izmeni (Ctrl+E)" Width="30" Click="IzmeniDugme_Click"/>
+                <Button x:Name="ObrisiDugme" Content="🗑" ToolTip="Obriši (Ctrl+D)" Width="30" Click="ObrisiDugme_Click"/>
                 <Separator/>
-                <TextBox x:Name="PretragaTextBox" Width="200"/>
-                <Button x:Name="PretragaDugme" Content="🔍" ToolTip="Pretraži" Width="30" Click="PretragaDugme_Click"/>
+                <TextBox x:Name="PretragaTextBox" Width="200" KeyDown="PretragaTextBox_KeyDown"/>
+                <Button x:Name="PretragaDugme" Content="🔍" ToolTip="Pretraži (Ctrl+F)" Width="30" Click="PretragaDugme_Click"/>
             </ToolBar>
         </ToolBarTray>
 
