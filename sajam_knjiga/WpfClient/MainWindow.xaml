@@ -32,33 +32,57 @@
             </TabItem>
 
             <TabItem Header="Autori">
-                <DataGrid x:Name="AutoriGrid" AutoGenerateColumns="False"
-                          IsReadOnly="True" CanUserAddRows="False"
-                          SelectionMode="Single" Margin="5"
-                          Sorting="AutoriGrid_Sorting">
-                    <DataGrid.Columns>
-                        <DataGridTextColumn Header="Ime" Binding="{Binding Ime}" SortMemberPath="Ime" Width="*"/>
-                        <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" SortMemberPath="Prezime" Width="*"/>
-                        <DataGridTextColumn Header="Broj lične karte" Binding="{Binding BrojLicneKarte}" CanUserSort="False" Width="*"/>
-                        <DataGridTextColumn Header="Datum rođenja" Binding="{Binding DatumRodjenja, StringFormat=dd.MM.yyyy.}" CanUserSort="False" Width="*"/>
-                        <DataGridTextColumn Header="E-mejl" Binding="{Binding Email}" SortMemberPath="Email" Width="2*"/>
-                    </DataGrid.Columns>
-                </DataGrid>
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal"
+                                HorizontalAlignment="Center" Margin="0,5">
+                        <Button x:Name="AutoriPrethodnaDugme" Content="◀ Prethodna" Width="100"
+                                Click="AutoriPrethodna_Click"/>
+                        <TextBlock x:Name="AutoriStranaTekst" Text="Strana 1 / 1"
+                                   VerticalAlignment="Center" Margin="15,0"/>
+                        <Button x:Name="AutoriSledecaDugme" Content="Sledeća ▶" Width="100"
+                                Click="AutoriSledeca_Click"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="AutoriGrid" AutoGenerateColumns="False"
+                              IsReadOnly="True" CanUserAddRows="False"
+                              SelectionMode="Single" Margin="5"
+                              Sorting="AutoriGrid_Sorting">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Ime" Binding="{Binding Ime}" SortMemberPath="Ime" Width="*"/>
+                            <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" SortMemberPath="Prezime" Width="*"/>
+                            <DataGridTextColumn Header="Broj lične karte" Binding="{Binding BrojLicneKarte}" CanUserSort="False" Width="*"/>
+                            <DataGridTextColumn Header="Datum rođenja" Binding="{Binding DatumRodjenja, StringFormat=dd.MM.yyyy.}" CanUserSort="False" Width="*"/>
+                            <DataGridTextColumn Header="E-mejl" Binding="{Binding Email}" SortMemberPath="Email" Width="2*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
             </TabItem>
 
             <TabItem Header="Knjige">
-                <DataGrid x:Name="KnjigeGrid" AutoGenerateColumns="False"
-                          IsReadOnly="True" CanUserAddRows="False"
-                          SelectionMode="Single" Margin="5"
-                          Sorting="KnjigeGrid_Sorting">
-                    <DataGrid.Columns>
-                        <DataGridTextColumn Header="ISBN" Binding="{Binding Isbn}" SortMemberPath="Isbn" Width="*"/>
-                        <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" SortMemberPath="Naziv" Width="2*"/>
-                        <DataGridTextColumn Header="Cena" Binding="{Binding Cena}" SortMemberPath="Cena" Width="*"/>
-                        <DataGridTextColumn Header="Godina izdanja" Binding="{Binding GodinaIzdanja}" SortMemberPath="GodinaIzdanja" Width="*"/>
-                        <DataGridTextColumn Header="Žanr" Binding="{Binding Zanr}" SortMemberPath="Zanr" Width="*"/>
-                    </DataGrid.Columns>
-                </DataGrid>
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal"
+                                HorizontalAlignment="Center" Margin="0,5">
+                        <Button x:Name="KnjigePrethodnaDugme" Content="◀ Prethodna" Width="100"
+                                Click="KnjigePrethodna_Click"/>
+                        <TextBlock x:Name="KnjigeStranaTekst" Text="Strana 1 / 1"
+                                   VerticalAlignment="Center" Margin="15,0"/>
+                        <Button x:Name="KnjigeSledecaDugme" Content="Sledeća ▶" Width="100"
+                                Click="KnjigeSledeca_Click"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="KnjigeGrid" AutoGenerateColumns="False"
+                              IsReadOnly="True" CanUserAddRows="False"
+                              SelectionMode="Single" Margin="5"
+                              Sorting="KnjigeGrid_Sorting">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ISBN" Binding="{Binding Isbn}" SortMemberPath="Isbn" Width="*"/>
+                            <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" SortMemberPath="Naziv" Width="2*"/>
+                            <DataGridTextColumn Header="Cena" Binding="{Binding Cena}" SortMemberPath="Cena" Width="*"/>
+                            <DataGridTextColumn Header="Godina izdanja" Binding="{Binding GodinaIzdanja}" SortMemberPath="GodinaIzdanja" Width="*"/>
+                            <DataGridTextColumn Header="Žanr" Binding="{Binding Zanr}" SortMemberPath="Zanr" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
             </TabItem>
 
         </TabControl>
