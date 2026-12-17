@@ -26,4 +26,4 @@ Projektni zadatak iz predmeta Osnovi informacionih sistema i softverskog inženj
 - `Data`: CSV datoteke sa podacima
 
 ## Pokretanje
-Otvoriti `sajam_knjiga.slnx` u Visual Studiju i pokrenuti projekat `WpfClient`.
+Otvoriti `sajam_knjiga.slnx` u Visual Studiju i pokrenuti projekat `WpfClient`
