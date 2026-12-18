@@ -1,17 +1,17 @@
 ﻿using System;
 using System.Windows;
 using System.Windows.Controls;
-using Core.Models;
+using WpfClient.DTO;
 
 namespace WpfClient.Views
 {
     public partial class AutorDialog : Window
     {
-        //Autor koji je korisnik uneo 
-        public Autor NoviAutor { get; private set; } = new Autor();
+        //Podaci koje je korisnik uneo (vraca se glavnom prozoru)
+        public AutorDTO NoviAutor { get; private set; } = new AutorDTO();
 
         //Autor koji se menja (za dodavanje je null)
-        private Autor? _izmena = null;
+        private AutorDTO? _izmena = null;
 
         //Konstruktor za dodavanje autora
         public AutorDialog()
@@ -20,7 +20,7 @@ namespace WpfClient.Views
         }
 
         //Konstruktor za izmenu autora (popunjava formu podacima postojeceg autora)
-        public AutorDialog(Autor autor) : this()
+        public AutorDialog(AutorDTO autor) : this()
         {
             _izmena = autor;
             Title = "Izmena autora";
@@ -28,10 +28,10 @@ namespace WpfClient.Views
             ImeTextBox.Text = autor.Ime;
             PrezimeTextBox.Text = autor.Prezime;
             DatumPicker.SelectedDate = autor.DatumRodjenja;
-            UlicaTextBox.Text = autor.Adresa.Ulica;
-            BrojTextBox.Text = autor.Adresa.Broj;
-            GradTextBox.Text = autor.Adresa.Grad;
-            DrzavaTextBox.Text = autor.Adresa.Drzava;
+            UlicaTextBox.Text = autor.Ulica;
+            BrojTextBox.Text = autor.Broj;
+            GradTextBox.Text = autor.Grad;
+            DrzavaTextBox.Text = autor.Drzava;
             TelefonTextBox.Text = autor.Telefon;
             EmailTextBox.Text = autor.Email;
             BrojLkTextBox.Text = autor.BrojLicneKarte;
@@ -62,17 +62,44 @@ namespace WpfClient.Views
 
             bool validno = true;
 
-            if (ImeTextBox.Text.Trim() == "") validno = false;
-            if (PrezimeTextBox.Text.Trim() == "") validno = false;
-            if (UlicaTextBox.Text.Trim() == "") validno = false;
-            if (BrojTextBox.Text.Trim() == "") validno = false;
-            if (GradTextBox.Text.Trim() == "") validno = false;
-            if (DrzavaTextBox.Text.Trim() == "") validno = false;
-            if (TelefonTextBox.Text.Trim() == "") validno = false;
-            if (BrojLkTextBox.Text.Trim() == "") validno = false;
+            if (ImeTextBox.Text.Trim() == "")
+            {
+                validno = false;
+            }
+            if (PrezimeTextBox.Text.Trim() == "")
+            {
+                validno = false;
+            }
+            if (UlicaTextBox.Text.Trim() == "")
+            {
+                validno = false;
+            }
+            if (BrojTextBox.Text.Trim() == "")
+            {
+                validno = false;
+            }
+            if (GradTextBox.Text.Trim() == "")
+            {
+                validno = false;
+            }
+            if (DrzavaTextBox.Text.Trim() == "")
+            {
+                validno = false;
+            }
+            if (TelefonTextBox.Text.Trim() == "")
+            {
+                validno = false;
+            }
+            if (BrojLkTextBox.Text.Trim() == "")
+            {
+                validno = false;
+            }
 
             //Email mora sadrzati znak @
-            if (!EmailTextBox.Text.Contains("@")) validno = false;
+            if (!EmailTextBox.Text.Contains("@"))
+            {
+                validno = false;
+            }
 
             //Datum mora da bude izabran i ne sme biti u buducnosti
             if (DatumPicker.SelectedDate == null)
@@ -96,12 +123,22 @@ namespace WpfClient.Views
 
         private void Potvrdi_Click(object sender, RoutedEventArgs e)
         {
-            Autor autor = new Autor();
+            AutorDTO autor = new AutorDTO();
             autor.Ime = ImeTextBox.Text.Trim();
             autor.Prezime = PrezimeTextBox.Text.Trim();
-            autor.DatumRodjenja = DatumPicker.SelectedDate!.Value;
-            autor.Adresa = new Adresa(UlicaTextBox.Text.Trim(), BrojTextBox.Text.Trim(),
-                                      GradTextBox.Text.Trim(), DrzavaTextBox.Text.Trim());
+
+            //Dugme Potvrdi je aktivno samo kad je datum izabran, pa ovde datum sigurno postoji
+            DateTime datum = DateTime.Today;
+            if (DatumPicker.SelectedDate != null)
+            {
+                datum = DatumPicker.SelectedDate.Value;
+            }
+            autor.DatumRodjenja = datum;
+
+            autor.Ulica = UlicaTextBox.Text.Trim();
+            autor.Broj = BrojTextBox.Text.Trim();
+            autor.Grad = GradTextBox.Text.Trim();
+            autor.Drzava = DrzavaTextBox.Text.Trim();
             autor.Telefon = TelefonTextBox.Text.Trim();
             autor.Email = EmailTextBox.Text.Trim();
             autor.BrojLicneKarte = BrojLkTextBox.Text.Trim();
