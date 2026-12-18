@@ -4,7 +4,7 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using Core.Models;
 
-namespace Core.DTO
+namespace WpfClient.DTO
 {
     public class KnjigaDTO : INotifyPropertyChanged
     {
@@ -18,10 +18,10 @@ namespace Core.DTO
         private string _izdavacSifra = string.Empty;
         private List<string> _kupciBrojeviKartica = new List<string>();
         private List<string> _listaZeljaBrojeviKartica = new List<string>();
+
         public KnjigaDTO()
         {
         }
-
         public event PropertyChangedEventHandler? PropertyChanged;
 
         public string Isbn

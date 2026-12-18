@@ -1,30 +1,60 @@
-﻿using System.Windows;
+﻿using System.Collections.ObjectModel;
+using System.Windows;
 using Core.DAO;
 using Core.Models;
-using Core.Services;
+using Core.Observer;
+using WpfClient.Controllers;
+using WpfClient.DTO;
 using WpfClient.Views;
 
 namespace WpfClient
 {
-    public partial class MainWindow : Window
+    //Prozor je posmatrac (IObserver): kad se podaci promene, poziva se Update()
+    public partial class MainWindow : Window, IObserver
     {
-        private AutorDao autorDao = new AutorDao();
-        private KnjigaDao knjigaDao = new KnjigaDao();
-        private AutorService autorService;
-        private KnjigaService knjigaService;
+        private AutorController autorController;
+        private KnjigaController knjigaController;
+
+        //Podaci koje prikazuju tabele
+        private ObservableCollection<AutorDTO> autori = new ObservableCollection<AutorDTO>();
+        private ObservableCollection<KnjigaDTO> knjige = new ObservableCollection<KnjigaDTO>();
 
         public MainWindow()
         {
             InitializeComponent();
 
-            autorService = new AutorService(autorDao, knjigaDao);
-            knjigaService = new KnjigaService(autorDao, knjigaDao);
+            AutorDao autorDao = new AutorDao();
+            KnjigaDao knjigaDao = new KnjigaDao();
+            autorController = new AutorController(autorDao, knjigaDao);
+            knjigaController = new KnjigaController(autorDao, knjigaDao);
 
             Width = SystemParameters.PrimaryScreenWidth * 0.75;
             Height = SystemParameters.PrimaryScreenHeight * 0.75;
 
-            OsveziAutore();
-            OsveziKnjige();
+            AutoriGrid.ItemsSource = autori;
+            KnjigeGrid.ItemsSource = knjige;
+
+            //Prijavljujemo prozor kao posmatraca
+            autorController.Subscribe(this);
+            knjigaController.Subscribe(this);
+
+            Update();
+        }
+
+        //Poziva se automatski kad se promene autori ili knjige
+        public void Update()
+        {
+            autori.Clear();
+            foreach (Autor autor in autorController.GetAll())
+            {
+                autori.Add(new AutorDTO(autor));
+            }
+
+            knjige.Clear();
+            foreach (Knjiga knjiga in knjigaController.GetAll())
+            {
+                knjige.Add(new KnjigaDTO(knjiga));
+            }
         }
 
         //Tab 0 = Posetioci, 1 = Autori, 2 = Knjige
@@ -75,14 +105,13 @@ namespace WpfClient
 
             if (dijalog.ShowDialog() == true)
             {
-                autorDao.Add(dijalog.NoviAutor);
-                OsveziAutore();
+                autorController.Add(dijalog.NoviAutor.ToAutor());
             }
         }
 
         private void IzmeniAutora()
         {
-            Autor? izabran = AutoriGrid.SelectedItem as Autor;
+            AutorDTO? izabran = AutoriGrid.SelectedItem as AutorDTO;
             if (izabran == null)
             {
                 MessageBox.Show("Izaberite autora u tabeli.", "Izmena autora");
@@ -94,14 +123,13 @@ namespace WpfClient
 
             if (dijalog.ShowDialog() == true)
             {
-                autorDao.Update(dijalog.NoviAutor);
-                OsveziAutore();
+                autorController.Update(dijalog.NoviAutor.ToAutor());
             }
         }
 
         private void ObrisiAutora()
         {
-            Autor? izabran = AutoriGrid.SelectedItem as Autor;
+            AutorDTO? izabran = AutoriGrid.SelectedItem as AutorDTO;
             if (izabran == null)
             {
                 MessageBox.Show("Izaberite autora u tabeli.", "Brisanje autora");
@@ -109,7 +137,7 @@ namespace WpfClient
             }
 
             //Referencijalna zavisnost (autor ne sme biti jedini autor neke knjige)
-            if (!autorService.MozeDaSeObrise(izabran.Id))
+            if (!autorController.MozeDaSeObrise(izabran.Id))
             {
                 MessageBox.Show("Autor se ne može obrisati jer je jedini autor jedne ili više knjiga.",
                                 "Brisanje autora");
@@ -124,14 +152,13 @@ namespace WpfClient
 
             if (odgovor == MessageBoxResult.Yes)
             {
-                autorService.ObrisiAutora(izabran.Id);
-                OsveziAutore();
+                autorController.Delete(izabran.Id);
             }
         }
 
         private void ObrisiKnjigu()
         {
-            Knjiga? izabrana = KnjigeGrid.SelectedItem as Knjiga;
+            KnjigaDTO? izabrana = KnjigeGrid.SelectedItem as KnjigaDTO;
             if (izabrana == null)
             {
                 MessageBox.Show("Izaberite knjigu u tabeli.", "Brisanje knjige");
@@ -146,22 +173,8 @@ namespace WpfClient
 
             if (odgovor == MessageBoxResult.Yes)
             {
-                knjigaService.ObrisiKnjigu(izabrana.Isbn);
-                OsveziKnjige();
+                knjigaController.Delete(izabrana.Isbn);
             }
-        }
-
-        //Osvezavanje tabela (ponovo postavimo izvor podataka)
-        private void OsveziAutore()
-        {
-            AutoriGrid.ItemsSource = null;
-            AutoriGrid.ItemsSource = autorDao.GetAll();
-        }
-
-        private void OsveziKnjige()
-        {
-            KnjigeGrid.ItemsSource = null;
-            KnjigeGrid.ItemsSource = knjigaDao.GetAll();
         }
     }
 }
