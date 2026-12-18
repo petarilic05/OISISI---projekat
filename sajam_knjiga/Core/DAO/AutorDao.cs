@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Core.Models;
+using Core.Observer;
 using Core.Utils;
 
 namespace Core.DAO
@@ -8,6 +9,9 @@ namespace Core.DAO
     {
         private const string ImeFajla = "autori.csv";
         private List<Autor> _autori = new List<Autor>();
+
+        //Posmatraci (prozori) se prijavljuju ovde da bi znali kad se autori promene
+        public Subject AutorSubject = new Subject();
 
         //Pri pravljenju DAO-a ucitavamo autore iz fajla
         public AutorDao()
@@ -54,6 +58,7 @@ namespace Core.DAO
 
             _autori.Add(autor);
             Save();
+            AutorSubject.NotifyObservers();
         }
 
         //Zamenjujemo postojeceg autora izmenjenim
@@ -65,6 +70,7 @@ namespace Core.DAO
                 {
                     _autori[i] = autor;
                     Save();
+                    AutorSubject.NotifyObservers();
                     return;
                 }
             }
@@ -77,6 +83,7 @@ namespace Core.DAO
             {
                 _autori.Remove(zaBrisanje);
                 Save();
+                AutorSubject.NotifyObservers();
             }
         }
 
