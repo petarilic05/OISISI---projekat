@@ -23,8 +23,8 @@ namespace WpfClient
             Width = SystemParameters.PrimaryScreenWidth * 0.75;
             Height = SystemParameters.PrimaryScreenHeight * 0.75;
 
-            AutoriGrid.ItemsSource = autorDao.GetAll();
-            KnjigeGrid.ItemsSource = knjigaDao.GetAll();
+            OsveziAutore();
+            OsveziKnjige();
         }
 
         //Tab 0 = Posetioci, 1 = Autori, 2 = Knjige

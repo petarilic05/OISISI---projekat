@@ -33,6 +33,7 @@
             <TabItem Header="Autori">
                 <DataGrid x:Name="AutoriGrid" AutoGenerateColumns="False"
                           IsReadOnly="True" CanUserAddRows="False"
+                          CanUserSortColumns="False"
                           SelectionMode="Single" Margin="5">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="Ime" Binding="{Binding Ime}" Width="*"/>
@@ -47,6 +48,7 @@
             <TabItem Header="Knjige">
                 <DataGrid x:Name="KnjigeGrid" AutoGenerateColumns="False"
                           IsReadOnly="True" CanUserAddRows="False"
+                          CanUserSortColumns="False"
                           SelectionMode="Single" Margin="5">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="ISBN" Binding="{Binding Isbn}" Width="*"/>
