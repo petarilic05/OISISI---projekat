@@ -18,6 +18,9 @@ namespace Core.DTO
         private string _izdavacSifra = string.Empty;
         private List<string> _kupciBrojeviKartica = new List<string>();
         private List<string> _listaZeljaBrojeviKartica = new List<string>();
+        public KnjigaDTO()
+        {
+        }
 
         public event PropertyChangedEventHandler? PropertyChanged;
 

@@ -1,94 +1,111 @@
-﻿
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Runtime.CompilerServices;
 using Core.Models;
 
-namespace Core.DTO
+namespace WpfClient.DTO
 {
+    //Podaci autora za prikaz u prozoru (prozor ne radi direktno sa modelom Autor)
     public class AutorDTO : INotifyPropertyChanged
     {
-        private int _id;
-        private string _ime = string.Empty;
-        private string _prezime = string.Empty;
-        private DateTime _datumRodjenja;
-        private Adresa _adresa = new Adresa();
-        private string _telefon = string.Empty;
-        private string _email = string.Empty;
-        private string _brojLicneKarte = string.Empty;
-        private int _godineIskustva;
-        private List<string> _knjigeIsbn = new List<string>();
-
         public event PropertyChangedEventHandler? PropertyChanged;
 
-        public int Id
-        {
-            get { return _id; }
-            set { _id = value; OnPropertyChanged(); }
-        }
+        public int Id { get; set; }
+        public List<string> KnjigeIsbn { get; set; } = new List<string>();
 
+        private string ime = "";
         public string Ime
         {
-            get { return _ime; }
-            set { _ime = value; OnPropertyChanged(); }
+            get { return ime; }
+            set { ime = value; OnPropertyChanged("Ime"); }
         }
 
+        private string prezime = "";
         public string Prezime
         {
-            get { return _prezime; }
-            set { _prezime = value; OnPropertyChanged(); }
+            get { return prezime; }
+            set { prezime = value; OnPropertyChanged("Prezime"); }
         }
 
+        private DateTime datumRodjenja = DateTime.Today;
         public DateTime DatumRodjenja
         {
-            get { return _datumRodjenja; }
-            set { _datumRodjenja = value; OnPropertyChanged(); }
+            get { return datumRodjenja; }
+            set { datumRodjenja = value; OnPropertyChanged("DatumRodjenja"); }
         }
 
-        public Adresa Adresa
+        private string ulica = "";
+        public string Ulica
         {
-            get { return _adresa; }
-            set { _adresa = value; OnPropertyChanged(); }
+            get { return ulica; }
+            set { ulica = value; OnPropertyChanged("Ulica"); }
         }
 
+        private string broj = "";
+        public string Broj
+        {
+            get { return broj; }
+            set { broj = value; OnPropertyChanged("Broj"); }
+        }
+
+        private string grad = "";
+        public string Grad
+        {
+            get { return grad; }
+            set { grad = value; OnPropertyChanged("Grad"); }
+        }
+
+        private string drzava = "";
+        public string Drzava
+        {
+            get { return drzava; }
+            set { drzava = value; OnPropertyChanged("Drzava"); }
+        }
+
+        private string telefon = "";
         public string Telefon
         {
-            get { return _telefon; }
-            set { _telefon = value; OnPropertyChanged(); }
+            get { return telefon; }
+            set { telefon = value; OnPropertyChanged("Telefon"); }
         }
 
+        private string email = "";
         public string Email
         {
-            get { return _email; }
-            set { _email = value; OnPropertyChanged(); }
+            get { return email; }
+            set { email = value; OnPropertyChanged("Email"); }
         }
 
+        private string brojLicneKarte = "";
         public string BrojLicneKarte
         {
-            get { return _brojLicneKarte; }
-            set { _brojLicneKarte = value; OnPropertyChanged(); }
+            get { return brojLicneKarte; }
+            set { brojLicneKarte = value; OnPropertyChanged("BrojLicneKarte"); }
         }
 
+        private int godineIskustva;
         public int GodineIskustva
         {
-            get { return _godineIskustva; }
-            set { _godineIskustva = value; OnPropertyChanged(); }
+            get { return godineIskustva; }
+            set { godineIskustva = value; OnPropertyChanged("GodineIskustva"); }
         }
 
-        public List<string> KnjigeIsbn
+        //Prazan DTO (za dodavanje novog autora)
+        public AutorDTO()
         {
-            get { return _knjigeIsbn; }
-            set { _knjigeIsbn = value; OnPropertyChanged(); }
         }
 
+        //DTO napravljen od postojeceg autora
         public AutorDTO(Autor autor)
         {
             Id = autor.Id;
             Ime = autor.Ime;
             Prezime = autor.Prezime;
             DatumRodjenja = autor.DatumRodjenja;
-            Adresa = autor.Adresa;
+            Ulica = autor.Adresa.Ulica;
+            Broj = autor.Adresa.Broj;
+            Grad = autor.Adresa.Grad;
+            Drzava = autor.Adresa.Drzava;
             Telefon = autor.Telefon;
             Email = autor.Email;
             BrojLicneKarte = autor.BrojLicneKarte;
@@ -96,29 +113,29 @@ namespace Core.DTO
             KnjigeIsbn = new List<string>(autor.KnjigeIsbn);
         }
 
+        //Pretvaranje DTO-a nazad u model
         public Autor ToAutor()
         {
-            return new Autor
-            {
-                Id = Id,
-                Ime = Ime,
-                Prezime = Prezime,
-                DatumRodjenja = DatumRodjenja,
-                Adresa = Adresa,
-                Telefon = Telefon,
-                Email = Email,
-                BrojLicneKarte = BrojLicneKarte,
-                GodineIskustva = GodineIskustva,
-                KnjigeIsbn = new List<string>(KnjigeIsbn)
-            };
+            Autor autor = new Autor();
+            autor.Id = Id;
+            autor.Ime = Ime;
+            autor.Prezime = Prezime;
+            autor.DatumRodjenja = DatumRodjenja;
+            autor.Adresa = new Adresa(Ulica, Broj, Grad, Drzava);
+            autor.Telefon = Telefon;
+            autor.Email = Email;
+            autor.BrojLicneKarte = BrojLicneKarte;
+            autor.GodineIskustva = GodineIskustva;
+            autor.KnjigeIsbn = new List<string>(KnjigeIsbn);
+            return autor;
         }
 
-        private void OnPropertyChanged(
-            [CallerMemberName] string propertyName = "")
+        protected virtual void OnPropertyChanged(string name)
         {
-            PropertyChanged?.Invoke(
-                this,
-                new PropertyChangedEventArgs(propertyName));
+            if (PropertyChanged != null)
+            {
+                PropertyChanged(this, new PropertyChangedEventArgs(name));
+            }
         }
     }
 }
