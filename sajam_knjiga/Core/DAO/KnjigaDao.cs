@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Core.Models;
+using Core.Observer;
 using Core.Utils;
 
 namespace Core.DAO
@@ -8,6 +9,9 @@ namespace Core.DAO
     {
         private const string ImeFajla = "knjige.csv";
         private List<Knjiga> _knjige = new List<Knjiga>();
+
+        //Posmatraci (prozori) se prijavljuju ovde da bi znali kad se knjige promene
+        public Subject KnjigaSubject = new Subject();
 
         //Pri pravljenju DAO-a ucitavamo knjige iz fajla
         public KnjigaDao()
@@ -43,6 +47,7 @@ namespace Core.DAO
         {
             _knjige.Add(knjiga);
             Save();
+            KnjigaSubject.NotifyObservers();
         }
 
         //Zamenjujemo postojecu knjigu izmenjenom
@@ -54,6 +59,7 @@ namespace Core.DAO
                 {
                     _knjige[i] = knjiga;
                     Save();
+                    KnjigaSubject.NotifyObservers();
                     return;
                 }
             }
@@ -66,6 +72,7 @@ namespace Core.DAO
             {
                 _knjige.Remove(zaBrisanje);
                 Save();
+                KnjigaSubject.NotifyObservers();
             }
         }
 
