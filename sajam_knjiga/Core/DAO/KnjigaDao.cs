@@ -25,6 +25,7 @@ namespace Core.DAO
             }
         }
 
+        //Vraca sve knjige
         public List<Knjiga> GetAll()
         {
             return _knjige;
@@ -43,6 +44,7 @@ namespace Core.DAO
             return null;
         }
 
+        //Dodaje knjigu, upisuje fajl i obavestava posmatrace 
         public void Add(Knjiga knjiga)
         {
             _knjige.Add(knjiga);
@@ -65,6 +67,7 @@ namespace Core.DAO
             }
         }
 
+        //Brise knjigu iz liste i iz fajla
         public void Delete(string isbn)
         {
             Knjiga? zaBrisanje = GetByIsbn(isbn);

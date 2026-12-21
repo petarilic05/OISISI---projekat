@@ -23,14 +23,17 @@ namespace WpfClient
         {
             InitializeComponent();
 
+            //Pravimo DAO objekte (ovde se ucitavaju CSV fajlovi) i kontrolere koji ih dele
             AutorDao autorDao = new AutorDao();
             KnjigaDao knjigaDao = new KnjigaDao();
             autorController = new AutorController(autorDao, knjigaDao);
             knjigaController = new KnjigaController(autorDao, knjigaDao);
 
+            //Prozor zauzima 3/4 ekrana
             Width = SystemParameters.PrimaryScreenWidth * 0.75;
             Height = SystemParameters.PrimaryScreenHeight * 0.75;
 
+            //Tabele prikazuju ove dve liste  
             AutoriGrid.ItemsSource = autori;
             KnjigeGrid.ItemsSource = knjige;
 
@@ -98,6 +101,7 @@ namespace WpfClient
             }
         }
 
+        //Otvara dijalog i, ako je potvrdjen, salje novog autora kontroleru
         private void DodajAutora()
         {
             AutorDialog dijalog = new AutorDialog();
@@ -109,6 +113,7 @@ namespace WpfClient
             }
         }
 
+        //Otvara dijalog popunjen izabranim autorom
         private void IzmeniAutora()
         {
             AutorDTO? izabran = AutoriGrid.SelectedItem as AutorDTO;
@@ -127,6 +132,7 @@ namespace WpfClient
             }
         }
 
+        //Brise izabranog autora uz proveru zavisnosti i potvrdu
         private void ObrisiAutora()
         {
             AutorDTO? izabran = AutoriGrid.SelectedItem as AutorDTO;
@@ -156,6 +162,7 @@ namespace WpfClient
             }
         }
 
+        //Brise izabranu knjigu uz potvrdu
         private void ObrisiKnjigu()
         {
             KnjigaDTO? izabrana = KnjigeGrid.SelectedItem as KnjigaDTO;

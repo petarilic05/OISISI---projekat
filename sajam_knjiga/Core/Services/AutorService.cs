@@ -9,6 +9,7 @@ namespace Core.Services
         private AutorDao _autorDao;
         private KnjigaDao _knjigaDao;
 
+        //Servis koristi oba DAO-a, jer brisanje dira i autore i knjige
         public AutorService(AutorDao autorDao, KnjigaDao knjigaDao)
         {
             _autorDao = autorDao;
@@ -31,6 +32,7 @@ namespace Core.Services
         //Brise autora i uklanja ga sa svih knjiga na kojima je naveden
         public void ObrisiAutora(int autorId)
         {
+            //Izbacujemo Id autora iz svih knjiga 
             foreach (Knjiga knjiga in _knjigaDao.GetAll())
             {
                 if (knjiga.AutoriIds.Contains(autorId))
@@ -38,6 +40,7 @@ namespace Core.Services
                     knjiga.AutoriIds.Remove(autorId);
                 }
             }
+            //Snimamo izmenjene knjige, pa brisemo autora  
             _knjigaDao.Save();
 
             _autorDao.Delete(autorId);

@@ -9,7 +9,7 @@ namespace Core.Utils
     public static class Serializer
     {
         //Pravimo punu putanju do fajla u folderu "Data".
-        //Koristimo Path.DirectorySeparatorChar, kako traži specifikacija.
+        //Koristimo Path.DirectorySeparatorChar, kako trazi specifikacija.
         private static string NapraviPutanju(string imeFajla)
         {
             string folder = AppContext.BaseDirectory + "Data";

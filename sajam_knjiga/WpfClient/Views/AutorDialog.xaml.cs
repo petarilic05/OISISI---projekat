@@ -5,6 +5,7 @@ using WpfClient.DTO;
 
 namespace WpfClient.Views
 {
+    //Dijalog za dodavanje i izmenu autora
     public partial class AutorDialog : Window
     {
         //Podaci koje je korisnik uneo (vraca se glavnom prozoru)
@@ -55,6 +56,7 @@ namespace WpfClient.Views
         //Dugme Potvrdi je aktivno samo ako je cela forma validno popunjena
         private void ProveriFormu()
         {
+            //Poziva se i dok se forma pravi, pa dugme mozda jos ne postoji
             if (PotvrdiDugme == null)
             {
                 return;
@@ -62,6 +64,7 @@ namespace WpfClient.Views
 
             bool validno = true;
 
+            //Obavezna polja ne smeju biti prazna
             if (ImeTextBox.Text.Trim() == "")
             {
                 validno = false;
@@ -123,6 +126,7 @@ namespace WpfClient.Views
 
         private void Potvrdi_Click(object sender, RoutedEventArgs e)
         {
+            //Pravimo DTO od onoga sto je korisnik upisao
             AutorDTO autor = new AutorDTO();
             autor.Ime = ImeTextBox.Text.Trim();
             autor.Prezime = PrezimeTextBox.Text.Trim();

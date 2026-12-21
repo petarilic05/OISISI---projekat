@@ -8,6 +8,7 @@ namespace WpfClient.DTO
     //Podaci autora za prikaz u prozoru (prozor ne radi direktno sa modelom Autor)
     public class AutorDTO : INotifyPropertyChanged
     {
+        //Obavestava prozor kad se neko svojstvo promeni
         public event PropertyChangedEventHandler? PropertyChanged;
 
         public int Id { get; set; }
@@ -130,6 +131,7 @@ namespace WpfClient.DTO
             return autor;
         }
 
+        //Javlja prozoru da se svojstvo promenilo
         protected virtual void OnPropertyChanged(string name)
         {
             if (PropertyChanged != null)
