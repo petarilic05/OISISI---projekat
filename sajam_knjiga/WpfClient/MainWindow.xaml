@@ -7,8 +7,86 @@
     <DockPanel>
 
         <!-- Dusanov deo: Menu Bar sa DockPanel.Dock="Top" -->
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="_File">
+                <MenuItem Header="_New" Click="DodajDugme_Click">
+                    <MenuItem.Icon>
+                        <TextBlock Text="➕"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="_Save" Click="Save_Click">
+                    <MenuItem.Icon>
+                        <TextBlock Text="💾"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="_Open">
+                    <MenuItem.Icon>
+                        <TextBlock Text="📂"/>
+                    </MenuItem.Icon>
+                    <MenuItem Header="Posetioci" Click="OtvoriPosetioce_Click">
+                        <MenuItem.Icon>
+                            <TextBlock Text="👤"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="Knjige" Click="OtvoriKnjige_Click">
+                        <MenuItem.Icon>
+                            <TextBlock Text="📚"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="Autori" Click="OtvoriAutore_Click">
+                        <MenuItem.Icon>
+                            <TextBlock Text="✍"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="Izdavači" Click="OtvoriIzdavace_Click">
+                        <MenuItem.Icon>
+                            <TextBlock Text="🏢"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                </MenuItem>
+                <Separator/>
+                <MenuItem Header="_Close" Click="Close_Click">
+                    <MenuItem.Icon>
+                        <TextBlock Text="❌"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+
+            <MenuItem Header="_Edit">
+                <MenuItem Header="_Edit" Click="IzmeniDugme_Click">
+                    <MenuItem.Icon>
+                        <TextBlock Text="✏"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="_Delete" Click="ObrisiDugme_Click">
+                    <MenuItem.Icon>
+                        <TextBlock Text="🗑"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+
+            <MenuItem Header="_Help">
+                <MenuItem Header="_About" Click="About_Click">
+                    <MenuItem.Icon>
+                        <TextBlock Text="ℹ"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+        </Menu>
 
         <!-- Dusanov deo: Status Bar sa DockPanel.Dock="Bottom" -->
+        <StatusBar DockPanel.Dock="Bottom">
+            <StatusBarItem>
+                <TextBlock Text="Sajam knjiga"/>
+            </StatusBarItem>
+            <Separator/>
+            <StatusBarItem>
+                <TextBlock x:Name="TabStatusText"/>
+            </StatusBarItem>
+            <StatusBarItem HorizontalAlignment="Right">
+                <TextBlock x:Name="DatumVremeText"/>
+            </StatusBarItem>
+        </StatusBar>
 
         <!-- Toolbar: tri dugmeta levo, polje za pretragu i dugme za pretragu desno -->
         <DockPanel DockPanel.Dock="Top" Background="#EDF4FD">
@@ -28,8 +106,18 @@
         <TabControl x:Name="Tabovi" Margin="10">
 
             <TabItem Header="Posetioci">
-                <!-- Dusanov deo: tabela posetilaca -->
-                <Grid/>
+                <DataGrid x:Name="PosetiociGrid" AutoGenerateColumns="False"
+                          IsReadOnly="True" CanUserAddRows="False"
+                          CanUserSortColumns="False"
+                          SelectionMode="Single" Margin="5">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Broj članske karte" Binding="{Binding BrojClanskeKarte}" Width="*"/>
+                        <DataGridTextColumn Header="Ime" Binding="{Binding Ime}" Width="*"/>
+                        <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" Width="*"/>
+                        <DataGridTextColumn Header="Adresa" Binding="{Binding AdresaTekst}" Width="2*"/>
+                        <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
             </TabItem>
 
             <TabItem Header="Autori">

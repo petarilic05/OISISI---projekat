@@ -9,7 +9,14 @@ Projektni zadatak iz predmeta Osnovi informacionih sistema i softverskog inženj
 ## Podela posla
 
 ### Dušan Soro
-- 
+- Modeli: StatusPosetioca, Posetilac, Kupovina, Izdavac (#posetilac #kupovina #izdavac)
+- DAO: PosetilacDao, KupovinaDao, IzdavacDao
+- MVC šablon: kontroler PosetilacController; metode Add i Update u KnjigaController
+- DTO klasa: PosetilacDTO
+- Dijalozi: PosetilacDialog, KnjigaDialog
+- Glavni prozor: Menu Bar i Status Bar (#menu_bar #status_bar)
+- Posetioci: #prikaz_posetilaca #dodavanje_posetioca #izmena_posetioca
+- Knjige: #dodavanje_knjige #izmena_knjige
 
 ### Petar Ilić
 - Modeli: Adresa, Autor, Knjiga (#adresa #autor #knjiga)
