@@ -72,7 +72,11 @@ namespace WpfClient
         //Tab 0 = Posetioci, 1 = Autori, 2 = Knjige
         private void DodajDugme_Click(object sender, RoutedEventArgs e)
         {
-            if (Tabovi.SelectedIndex == 1)
+            if (Tabovi.SelectedIndex == 0)
+            {
+                DodajPosetioca();
+            }
+            else if (Tabovi.SelectedIndex == 1)
             {
                 DodajAutora();
             }
@@ -118,6 +122,24 @@ namespace WpfClient
             if (dijalog.ShowDialog() == true)
             {
                 autorController.Add(dijalog.NoviAutor.ToAutor());
+            }
+        }
+
+        private void DodajPosetioca()
+        {
+            PosetilacDialog dijalog = new PosetilacDialog();
+            dijalog.Owner = this;
+
+            if (dijalog.ShowDialog() == true)
+            {
+                bool uspeh = posetilacController.Add(dijalog.NoviPosetilac.ToPosetilac());
+                if (!uspeh)
+                {
+                    MessageBox.Show("Posetilac sa ovim brojem članske karte već postoji.",
+                                    "Dodavanje posetioca",
+                                    MessageBoxButton.OK,
+                                    MessageBoxImage.Warning);
+                }
             }
         }
 
