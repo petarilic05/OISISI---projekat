@@ -100,6 +100,10 @@ namespace WpfClient
             {
                 IzmeniAutora();
             }
+            else if (Tabovi.SelectedIndex == 2)
+            {
+                IzmeniKnjigu();
+            }
             else
             {
                 MessageBox.Show("Izmena za ovaj tab još nije implementirana.");
@@ -183,6 +187,23 @@ namespace WpfClient
                                     MessageBoxButton.OK,
                                     MessageBoxImage.Warning);
                 }
+            }
+        }
+        private void IzmeniKnjigu()
+        {
+            KnjigaDTO? izabrana = KnjigeGrid.SelectedItem as KnjigaDTO;
+            if (izabrana == null)
+            {
+                MessageBox.Show("Izaberite knjigu u tabeli.", "Izmena knjige");
+                return;
+            }
+
+            KnjigaDialog dijalog = new KnjigaDialog(izabrana);
+            dijalog.Owner = this;
+
+            if (dijalog.ShowDialog() == true)
+            {
+                knjigaController.Update(dijalog.NovaKnjiga.ToKnjiga());
             }
         }
         private void IzmeniAutora()
