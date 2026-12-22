@@ -80,6 +80,10 @@ namespace WpfClient
             {
                 DodajAutora();
             }
+            else if (Tabovi.SelectedIndex == 2)
+            {
+                DodajKnjigu();
+            }
             else
             {
                 MessageBox.Show("Dodavanje za ovaj tab još nije implementirano.");
@@ -164,7 +168,23 @@ namespace WpfClient
                 posetilacController.Update(dijalog.NoviPosetilac.ToPosetilac());
             }
         }
+        private void DodajKnjigu()
+        {
+            KnjigaDialog dijalog = new KnjigaDialog();
+            dijalog.Owner = this;
 
+            if (dijalog.ShowDialog() == true)
+            {
+                bool uspeh = knjigaController.Add(dijalog.NovaKnjiga.ToKnjiga());
+                if (!uspeh)
+                {
+                    MessageBox.Show("Knjiga sa ovim ISBN-om već postoji.",
+                                    "Dodavanje knjige",
+                                    MessageBoxButton.OK,
+                                    MessageBoxImage.Warning);
+                }
+            }
+        }
         private void IzmeniAutora()
         {
             AutorDTO? izabran = AutoriGrid.SelectedItem as AutorDTO;

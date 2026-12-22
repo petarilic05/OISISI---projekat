@@ -22,6 +22,19 @@ namespace WpfClient.Controllers
         {
             return _knjigaDao.GetAll();
         }
+        public bool Add(Knjiga knjiga)
+        {
+            if (_knjigaDao.GetByIsbn(knjiga.Isbn) != null)
+            {
+                return false;
+            }
+            _knjigaDao.Add(knjiga);
+            return true;
+        }
+        public void Update(Knjiga knjiga)
+        {
+            _knjigaDao.Update(knjiga);
+        }
 
         public void Delete(string isbn)
         {
