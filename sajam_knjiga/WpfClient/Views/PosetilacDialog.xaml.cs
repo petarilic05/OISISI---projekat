@@ -9,10 +9,45 @@ namespace WpfClient.Views
     public partial class PosetilacDialog : Window
     {
         public PosetilacDTO NoviPosetilac { get; private set; } = new PosetilacDTO();
+        private PosetilacDTO? _izmena = null;
 
         public PosetilacDialog()
         {
             InitializeComponent();
+            KupljeneTab.Visibility = Visibility.Collapsed;
+            ZeljeTab.Visibility = Visibility.Collapsed;
+        }
+
+        public PosetilacDialog(PosetilacDTO posetilac) : this()
+        {
+            _izmena = posetilac;
+            Title = "Izmena posetioca";
+            KupljeneTab.Visibility = Visibility.Visible;
+            ZeljeTab.Visibility = Visibility.Visible;
+
+            BrojKarteTextBox.Text = posetilac.BrojClanskeKarte;
+            BrojKarteTextBox.IsReadOnly = true;
+            ImeTextBox.Text = posetilac.Ime;
+            PrezimeTextBox.Text = posetilac.Prezime;
+            DatumPicker.SelectedDate = posetilac.DatumRodjenja;
+            UlicaTextBox.Text = posetilac.Ulica;
+            BrojTextBox.Text = posetilac.Broj;
+            GradTextBox.Text = posetilac.Grad;
+            DrzavaTextBox.Text = posetilac.Drzava;
+            TelefonTextBox.Text = posetilac.Telefon;
+            EmailTextBox.Text = posetilac.Email;
+            GodinaTextBox.Text = posetilac.GodinaClanstva.ToString();
+
+            if (posetilac.Status == StatusPosetioca.VIP)
+            {
+                StatusComboBox.SelectedIndex = 1;
+            }
+            else
+            {
+                StatusComboBox.SelectedIndex = 0;
+            }
+
+            ProveriFormu();
         }
 
         private void Polje_Promenjeno(object sender, TextChangedEventArgs e)
@@ -93,6 +128,13 @@ namespace WpfClient.Views
             else
             {
                 posetilac.Status = StatusPosetioca.Redovan;
+            }
+
+            if (_izmena != null)
+            {
+                posetilac.ProsecnaOcena = _izmena.ProsecnaOcena;
+                posetilac.KupovineIds = _izmena.KupovineIds;
+                posetilac.ListaZeljaIsbn = _izmena.ListaZeljaIsbn;
             }
 
             NoviPosetilac = posetilac;

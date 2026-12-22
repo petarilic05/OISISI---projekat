@@ -88,7 +88,11 @@ namespace WpfClient
 
         private void IzmeniDugme_Click(object sender, RoutedEventArgs e)
         {
-            if (Tabovi.SelectedIndex == 1)
+            if (Tabovi.SelectedIndex == 0)
+            {
+                IzmeniPosetioca();
+            }
+            else if (Tabovi.SelectedIndex == 1)
             {
                 IzmeniAutora();
             }
@@ -140,6 +144,24 @@ namespace WpfClient
                                     MessageBoxButton.OK,
                                     MessageBoxImage.Warning);
                 }
+            }
+        }
+
+        private void IzmeniPosetioca()
+        {
+            PosetilacDTO? izabran = PosetiociGrid.SelectedItem as PosetilacDTO;
+            if (izabran == null)
+            {
+                MessageBox.Show("Izaberite posetioca u tabeli.", "Izmena posetioca");
+                return;
+            }
+
+            PosetilacDialog dijalog = new PosetilacDialog(izabran);
+            dijalog.Owner = this;
+
+            if (dijalog.ShowDialog() == true)
+            {
+                posetilacController.Update(dijalog.NoviPosetilac.ToPosetilac());
             }
         }
 
