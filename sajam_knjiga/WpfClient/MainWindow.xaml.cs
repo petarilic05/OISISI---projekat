@@ -14,10 +14,12 @@ namespace WpfClient
     {
         private AutorController autorController;
         private KnjigaController knjigaController;
+        private PosetilacController posetilacController;
 
         //Podaci koje prikazuju tabele
         private ObservableCollection<AutorDTO> autori = new ObservableCollection<AutorDTO>();
         private ObservableCollection<KnjigaDTO> knjige = new ObservableCollection<KnjigaDTO>();
+        private ObservableCollection<PosetilacDTO> posetioci = new ObservableCollection<PosetilacDTO>();
 
         public MainWindow()
         {
@@ -27,16 +29,20 @@ namespace WpfClient
             KnjigaDao knjigaDao = new KnjigaDao();
             autorController = new AutorController(autorDao, knjigaDao);
             knjigaController = new KnjigaController(autorDao, knjigaDao);
+            PosetilacDao posetilacDao = new PosetilacDao();
+            posetilacController = new PosetilacController(posetilacDao);
 
             Width = SystemParameters.PrimaryScreenWidth * 0.75;
             Height = SystemParameters.PrimaryScreenHeight * 0.75;
 
             AutoriGrid.ItemsSource = autori;
             KnjigeGrid.ItemsSource = knjige;
+            PosetiociGrid.ItemsSource = posetioci;
 
             //Prijavljujemo prozor kao posmatraca
             autorController.Subscribe(this);
             knjigaController.Subscribe(this);
+            posetilacController.Subscribe(this);
 
             Update();
         }
@@ -54,6 +60,12 @@ namespace WpfClient
             foreach (Knjiga knjiga in knjigaController.GetAll())
             {
                 knjige.Add(new KnjigaDTO(knjiga));
+            }
+
+            posetioci.Clear();
+            foreach (Posetilac posetilac in posetilacController.GetAll())
+            {
+                posetioci.Add(new PosetilacDTO(posetilac));
             }
         }
 
