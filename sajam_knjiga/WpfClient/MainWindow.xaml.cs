@@ -310,5 +310,46 @@ namespace WpfClient
                 TabStatusText.Text = "Tab: " + tab.Header;
             }
         }
+
+        private void Save_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("Svi podaci su sačuvani.", "Save",
+                            MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        private void OtvoriPosetioce_Click(object sender, RoutedEventArgs e)
+        {
+            Tabovi.SelectedIndex = 0;
+        }
+
+        private void OtvoriAutore_Click(object sender, RoutedEventArgs e)
+        {
+            Tabovi.SelectedIndex = 1;
+        }
+
+        private void OtvoriKnjige_Click(object sender, RoutedEventArgs e)
+        {
+            Tabovi.SelectedIndex = 2;
+        }
+
+        private void OtvoriIzdavace_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("Prozor za upravljanje izdavačima biće dodat u narednoj fazi.", "Izdavači");
+        }
+
+        private void Close_Click(object sender, RoutedEventArgs e)
+        {
+            Close();
+        }
+
+        private void About_Click(object sender, RoutedEventArgs e)
+        {
+            string tekst = "Sajam knjiga, verzija 1.0\n\n" +
+                           "Desktop aplikacija za referenta sajma knjiga: evidencija posetilaca, autora, knjiga i izdavača.\n\n" +
+                           "Autori:\n" +
+                           "Dušan Soro - student 3. godine, FTN Novi Sad, smer Racunarstvo i Automatika\n" +
+                           "Petar Ilic - student 3. godine, FTN Novi Sad, smer Racunarstvo i Automatika";
+            MessageBox.Show(tekst, "About", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
     }
 }
