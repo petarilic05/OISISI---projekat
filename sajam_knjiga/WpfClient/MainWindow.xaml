@@ -9,6 +9,18 @@
         <!-- Dusanov deo: Menu Bar sa DockPanel.Dock="Top" -->
 
         <!-- Dusanov deo: Status Bar sa DockPanel.Dock="Bottom" -->
+        <StatusBar DockPanel.Dock="Bottom">
+            <StatusBarItem>
+                <TextBlock Text="Sajam knjiga"/>
+            </StatusBarItem>
+            <Separator/>
+            <StatusBarItem>
+                <TextBlock x:Name="TabStatusText"/>
+            </StatusBarItem>
+            <StatusBarItem HorizontalAlignment="Right">
+                <TextBlock x:Name="DatumVremeText"/>
+            </StatusBarItem>
+        </StatusBar>
 
         <!-- Toolbar: 3 dugmeta + polje za pretragu + dugme za pretragu -->
         <ToolBarTray DockPanel.Dock="Top">

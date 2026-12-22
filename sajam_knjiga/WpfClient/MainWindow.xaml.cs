@@ -1,5 +1,8 @@
 ﻿using System.Collections.ObjectModel;
 using System.Windows;
+using System;
+using System.Windows.Controls;
+using System.Windows.Threading;
 using Core.DAO;
 using Core.Models;
 using Core.Observer;
@@ -20,6 +23,7 @@ namespace WpfClient
         private ObservableCollection<AutorDTO> autori = new ObservableCollection<AutorDTO>();
         private ObservableCollection<KnjigaDTO> knjige = new ObservableCollection<KnjigaDTO>();
         private ObservableCollection<PosetilacDTO> posetioci = new ObservableCollection<PosetilacDTO>();
+        private DispatcherTimer sat = new DispatcherTimer();
 
         public MainWindow()
         {
@@ -43,6 +47,15 @@ namespace WpfClient
             autorController.Subscribe(this);
             knjigaController.Subscribe(this);
             posetilacController.Subscribe(this);
+
+            sat.Interval = TimeSpan.FromSeconds(1);
+            sat.Tick += Sat_Tick;
+            sat.Start();
+            OsveziDatumVreme();
+
+            Tabovi.SelectionChanged += Tabovi_SelectionChanged;
+            Tabovi.SelectedIndex = 0;
+            OsveziNazivTaba();
 
             Update();
         }
@@ -271,6 +284,30 @@ namespace WpfClient
             if (odgovor == MessageBoxResult.Yes)
             {
                 knjigaController.Delete(izabrana.Isbn);
+            }
+        }
+
+        private void Sat_Tick(object? sender, EventArgs e)
+        {
+            OsveziDatumVreme();
+        }
+
+        private void OsveziDatumVreme()
+        {
+            DatumVremeText.Text = DateTime.Now.ToString("dd.MM.yyyy.   HH:mm:ss");
+        }
+
+        private void Tabovi_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            OsveziNazivTaba();
+        }
+
+        private void OsveziNazivTaba()
+        {
+            TabItem? tab = Tabovi.SelectedItem as TabItem;
+            if (tab != null)
+            {
+                TabStatusText.Text = "Tab: " + tab.Header;
             }
         }
     }
