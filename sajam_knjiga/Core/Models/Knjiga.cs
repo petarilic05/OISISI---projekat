@@ -15,16 +15,21 @@ namespace Core.Models
         public decimal Cena { get; set; }
         public int BrojStrana { get; set; }
 
+        //Id-jevi autora ove knjige
         public List<int> AutoriIds { get; set; } = new List<int>();
 
+        //Sifra izdavaca (Dusanov deo)
         public string IzdavacSifra { get; set; } = "";
 
+        //Brojevi clanskih karata posetilaca koji su kupili knjigu
         public List<string> KupciBrojeviKartica { get; set; } = new List<string>();
 
+        //Brojevi clanskih karata posetilaca koji je imaju na listi zelja
         public List<string> ListaZeljaBrojeviKartica { get; set; } = new List<string>();
 
         public Knjiga() { }
 
+        //Pretvaranje knjige u niz tekstualnih podataka (jedan red u fajlu)
         public string[] ToCSV()
         {
             List<string> autoriKaoTekst = new List<string>();
@@ -47,6 +52,7 @@ namespace Core.Models
             return vrednosti;
         }
 
+        //Suprotno od ToCSV(): popunjava knjigu iz reda fajla
         public void FromCSV(string[] values)
         {
             Isbn = values[0];

@@ -6,6 +6,7 @@ using Core.Models;
 
 namespace WpfClient.DTO
 {
+    //Podaci knjige za prikaz u prozoru (isto kao AutorDTO)
     public class KnjigaDTO : INotifyPropertyChanged
     {
         private string _isbn = string.Empty;
@@ -19,6 +20,7 @@ namespace WpfClient.DTO
         private List<string> _kupciBrojeviKartica = new List<string>();
         private List<string> _listaZeljaBrojeviKartica = new List<string>();
 
+        //Prazan DTO
         public KnjigaDTO()
         {
         }
@@ -84,6 +86,7 @@ namespace WpfClient.DTO
             set { _listaZeljaBrojeviKartica = value; OnPropertyChanged(); }
         }
 
+        //DTO napravljen od postojece knjige
         public KnjigaDTO(Knjiga knjiga)
         {
             Isbn = knjiga.Isbn;
@@ -98,6 +101,7 @@ namespace WpfClient.DTO
             ListaZeljaBrojeviKartica = new List<string>(knjiga.ListaZeljaBrojeviKartica);
         }
 
+        //Pretvaranje DTO-a nazad u model
         public Knjiga ToKnjiga()
         {
             return new Knjiga
@@ -115,6 +119,7 @@ namespace WpfClient.DTO
             };
         }
 
+        //Javlja prozoru da se svojstvo promenilo
         private void OnPropertyChanged(
             [CallerMemberName] string propertyName = "")
         {

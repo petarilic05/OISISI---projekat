@@ -18,6 +18,7 @@ namespace WpfClient.Controllers
             _knjigaService = new KnjigaService(autorDao, knjigaDao);
         }
 
+        //Vraca sve knjige
         public List<Knjiga> GetAll()
         {
             return _knjigaDao.GetAll();
@@ -36,11 +37,13 @@ namespace WpfClient.Controllers
             _knjigaDao.Update(knjiga);
         }
 
+        //Brisanje ide preko servisa, jer treba urediti i autore
         public void Delete(string isbn)
         {
             _knjigaService.ObrisiKnjigu(isbn);
         }
 
+        //Prozor se prijavljuje da bude obavesten kad se knjige promene
         public void Subscribe(IObserver observer)
         {
             _knjigaDao.KnjigaSubject.Subscribe(observer);

@@ -19,10 +19,12 @@ namespace Core.Models
         public string BrojLicneKarte { get; set; } = "";
         public int GodineIskustva { get; set; }
 
+        //ISBN-ovi knjiga ovog autora (veza ide preko kljuca, ne preko objekta)
         public List<string> KnjigeIsbn { get; set; } = new List<string>();
 
         public Autor() { }
 
+        //Pretvaranje autora u niz tekstualnih podataka (jedan red u fajlu)
         public string[] ToCSV()
         {
             string[] vrednosti = new string[13];
@@ -42,6 +44,7 @@ namespace Core.Models
             return vrednosti;
         }
 
+        //Suprotno od ToCSV(): popunjava autora iz reda fajla
         public void FromCSV(string[] values)
         {
             Id = int.Parse(values[0]);

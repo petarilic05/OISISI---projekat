@@ -5,9 +5,12 @@ using Core.Utils;
 
 namespace Core.DAO
 {
+    //Pristup podacima o autorima: drzi listu u memoriji i upisuje je u autori.csv
     public class AutorDao
     {
         private const string ImeFajla = "autori.csv";
+
+        //Radna kopija spiska autora u memoriji
         private List<Autor> _autori = new List<Autor>();
 
         //Posmatraci (prozori) se prijavljuju ovde da bi znali kad se autori promene
@@ -25,6 +28,7 @@ namespace Core.DAO
             }
         }
 
+        //Vraca sve autore
         public List<Autor> GetAll()
         {
             return _autori;
@@ -43,6 +47,7 @@ namespace Core.DAO
             return null;
         }
 
+        //Dodaje autora, upisuje fajl i obavestava posmatrace
         public void Add(Autor autor)
         {
             //Novi Id = najveci postojeci Id + 1
@@ -76,6 +81,7 @@ namespace Core.DAO
             }
         }
 
+        //Brise autora iz liste i iz fajla
         public void Delete(int id)
         {
             Autor? zaBrisanje = GetById(id);
