@@ -5,7 +5,6 @@ using Core.Utils;
 
 namespace Core.DAO
 {
-    // Po uzoru na VehiclesDAO (Vezbe 3, CRUDExample)
     public class KupovinaDao
     {
         private const string ImeFajla = "kupovine.csv";
